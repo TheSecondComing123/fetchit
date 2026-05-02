@@ -1,6 +1,8 @@
 # fetchit
-a minimal fastfetch alternative written in C that is configurable in lua
+
 ![fetchit screenshot](assets/fetchit-screenshot)
+
+a minimal fastfetch alternative written in C that is configurable in lua
 
 ## build it
 ```bash
