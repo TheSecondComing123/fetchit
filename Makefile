@@ -20,9 +20,9 @@ all:
 	$(CC) $(SRC) $(CFLAGS) -o $(TARGET) $(LIBS)
 
 install: all
-	@echo "installing fetchit to $(BINDIR)"
-	@mkdir -p $(BINDIR)
-	@cp $(TARGET) $(BINDIR)/fetchit
+	@echo "installing fetchit to $(DESTDIR)$(BINDIR)"
+	@mkdir -p $(DESTDIR)$(BINDIR)
+	@cp $(TARGET) $(DESTDIR)$(BINDIR)/fetchit
 	
 install-config:
 	@echo "copying default config to $(CONFIG_DST)"
