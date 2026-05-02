@@ -2,7 +2,7 @@
 
 ![fetchit screenshot](assets/fetchit-screenshot)
 
-a minimal fastfetch alternative written in C that is configurable in lua
+a minimal system info fetcher written in C and configurable in lua
 
 ## build it
 ```bash
@@ -13,7 +13,7 @@ make install-config
 ```
 
 ## configure it
-fetchit will copy the `init.lua` and `logos/logo.txt` into your `.config/fetchit` folder on install
+fetchit will copy the `init.lua` and `logos/logo.txt` into your `~/.config/fetchit` folder on install
 ```lua
 column_padding = 2
 

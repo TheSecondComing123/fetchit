@@ -39,7 +39,6 @@ static int visible_width(const char *s) {
 const char *get_config_path(int argc, char **argv) {
     static char path[512];
 
-    // CLI override
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "-c") == 0 && i + 1 < argc) {
             return argv[i + 1];
