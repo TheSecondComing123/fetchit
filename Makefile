@@ -13,7 +13,7 @@ SRC = src/main.c \
 PREFIX = /usr/local
 BINDIR = $(PREFIX)/bin
 
-CONFIG_DST = $(shell echo ~$(SUDO_USER))/.config/fetchit
+CONFIG_DST = $(HOME)/.config/fetchit
 
 all:
 	@mkdir -p build
@@ -31,12 +31,6 @@ install-config:
 
 uninstall:
 	rm -rf &(BINDIR)
-
-run: all
-	./$(TARGET)
-
-run-dev: all
-	./$(TARGET) -c ./config/fetchit/init.lua
 
 clean:
 	rm -rf build
