@@ -1,8 +1,8 @@
 #ifndef DISPATCHER_H
 #define DISPATCHER_H
 
-#include "core.h"
+#include <lua.h>
 
-module_result run_module(const char *name);
+void run_modules(lua_State *L);
 
 #endif
