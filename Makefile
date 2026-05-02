@@ -30,7 +30,7 @@ install-config:
 	@cp -rn config/* $(CONFIG_DST)/ || true
 
 uninstall:
-	rm -rf &(BINDIR)
+	rm -rf $(BINDIR)/fetchit
 
 clean:
 	rm -rf build
