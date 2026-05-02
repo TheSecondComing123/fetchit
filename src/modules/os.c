@@ -1,28 +1,33 @@
-#include "core.h"
+#include <lua.h>
 #include <stdio.h>
 #include <string.h>
+#include "util.h"
 
-module_result get_os() {
+void get_os(lua_State *L) {
     static char buffer[128];
     FILE *f = fopen("/etc/os-release", "r");
 
     if (!f) {
-        return (module_result){"OS", "unknown"};
+        set_table_string(L, "os", "name", "unknown");
+        return;
     }
-
+    
     while (fgets(buffer, sizeof(buffer), f)) {
         if (strncmp(buffer, "PRETTY_NAME=", 12) == 0) {
-            fclose(f);
 
             char *start = strchr(buffer, '=') + 1;
 
-            // remove quotes/newline crud
             start[strcspn(start, "\n")] = 0;
 
-            return (module_result){"OS", start};
+            strip_quotes(start);
+
+            set_table_string(L, "os", "name", start);
+
+            fclose(f);
+            return;
         }
     }
 
     fclose(f);
-    return (module_result){"OS", "unknown"};
+    set_table_string(L, "os", "name", "unknown");
 }

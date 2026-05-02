@@ -1,18 +1,14 @@
-#include "core.h"
+#include "util.h"
+#include <lua.h>
 #include <sys/utsname.h>
 
-module_result get_kernel() {
+void get_kernel(lua_State *L) {
     static struct utsname u;
 
     if (uname(&u) != 0) {
-        return (module_result){
-            .label = "Kernel",
-            .value = "unknown"
-        };
+        set_table_string(L, "kernel", "name", "unknown");
+        return;
     }
-
-    return (module_result){
-        .label = "Kernel",
-        .value = u.release
-    };
+    
+    set_table_string(L, "kernel", "release", u.release);
 }
