@@ -1,7 +1,7 @@
 CC = gcc
 
-CFLAGS = $(shell pkg-config --cflags lua-5.4) -I src -Wall -Wextra -O2
-LIBS = $(shell pkg-config --libs lua-5.4)
+CFLAGS = $(shell pkg-config --cflags lua) -I src -Wall -Wextra -O2
+LIBS = $(shell pkg-config --libs lua)
 
 TARGET = build/fetchit
 
