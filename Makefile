@@ -1,8 +1,8 @@
 CC = gcc
 
-LUA_PC = $(shell pkg-config --exists lua5.4 && echo lua5.4 || \
-				 				 pkg-config --exists lua-5.4 && echo lua-5.4 || \
-								 pkg-config --exists lua && echo lua)
+LUA_PC = $(shell (pkg-config --exists lua5.4 && echo lua5.4) || \
+				 				 (pkg-config --exists lua-5.4 && echo lua-5.4) || \
+								 (pkg-config --exists lua && echo lua))
 
 ifeq ($(LUA_PC),)
 	$(error could not find a lua 5.4 pkg-config package)
