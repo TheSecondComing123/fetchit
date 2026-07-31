@@ -1,5 +1,7 @@
 # fetchit
 
+> macOS port of [nzuum/fetchit](https://codeberg.org/nzuum/fetchit). All credit for the original design and implementation goes to nzuum and contributors; this fork adds a macOS backend.
+
 ![fetchit screenshot](./assets/fetchit-screenshot)
 
 A minimal system info fetcher written in C and configurable in lua
