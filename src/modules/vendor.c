@@ -22,6 +22,25 @@ static void read_file_trim(const char *path, char *out, size_t size) {
 }
 
 void get_vendor(lua_State *L) {
+#if defined(__APPLE__)
+    {
+        set_table_string(L, "vendor", "name", "Apple");
+
+        const char *model = "unknown";
+        char line[128];
+
+        FILE *p = popen("system_profiler SPHardwareDataType 2>/dev/null | awk -F': ' '/Model Name/{print $2; exit}'", "r");
+        if (p && fgets(line, sizeof(line), p)) {
+            line[strcspn(line, "\n")] = 0;
+            if (line[0]) model = line;
+        }
+        if (p) pclose(p);
+
+        set_table_string(L, "vendor", "model", model);
+        return;
+    }
+#endif
+
     char vendor[128];
     char product[128];
 
