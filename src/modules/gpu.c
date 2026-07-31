@@ -46,7 +46,8 @@ static const char *try_glx() {
 }
 
 static const char *try_lspci() {
-    FILE *p = popen("lspci | grep -E 'VGA|3D'", "r");
+    // silence lspci on macos until i figure out how to do it
+    FILE *p = popen("lspci 2>/dev/null | grep -E 'VGA|3D'", "r");
     if (!p) return NULL;
 
     if (!fgets(out, sizeof(out), p)) {
