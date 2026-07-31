@@ -152,10 +152,16 @@ static void print_table(lua_State *L, column_t *cols, int col_count, int max_row
                 int pad = cols[c].width + padding - vw;
                 if (pad < 0) pad = 0;
 
-                printf("%s%-*s", s ? s : "", pad, "");
+                if (c != col_count - 1) {
+                  printf("%s%-*s", s ? s : "", pad, "");
+                } else {
+                  printf("%s", s ? s : "");
+                }
                 lua_pop(L, 1);
             } else {
-                printf("%-*s", cols[c].width + padding, "");
+                if (c != col_count - 1) {
+                  printf("%-*s", cols[c].width + padding, "");
+                }
             }
             lua_pop(L, 1);
         }
