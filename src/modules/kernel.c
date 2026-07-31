@@ -10,5 +10,6 @@ void get_kernel(lua_State *L) {
         return;
     }
     
+    set_table_string(L, "kernel", "sysname", u.sysname);
     set_table_string(L, "kernel", "release", u.release);
 }
