@@ -33,7 +33,7 @@ function fetch()
       {
         color.red(user.name .. "@" .. host.name),
         color.red("os:      ") .. string.lower(os.name),
-        color.yellow("kernel:  ") .. "linux " .. kernel.release,
+        color.yellow("kernel:  ") .. kernel.sysname .. kernel.release,
         color.green("cpu:     ") .. string.lower(cpu.name),
         color.blue("gpu:     ") .. string.lower(gpu.name),
         color.magenta("ram:     ") .. string.format("%.1fGB/%.1fGB (%.1f%%)", memory.used_gb, memory.total_gb, memory.percent),
@@ -69,6 +69,7 @@ os.name
 ### kernel
 
 ```lua
+kernel.sysname
 kernel.release
 ```
 
@@ -87,7 +88,7 @@ gpu.name
 ### memory
 
 ```lua
--- it is recommended to format x_gb. i.e: string.format(%.1fgb, memory.toal_gb)
+-- it is recommended to format x_gb. i.e: string.format(%.1fgb, memory.total_gb)
 memory.total_gb
 memory.used_gb
 memory.available_gb
