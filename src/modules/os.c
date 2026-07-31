@@ -5,6 +5,34 @@
 
 void get_os(lua_State *L) {
     static char buffer[128];
+
+#if defined(__APPLE__)
+    {
+        FILE *f = popen("sw_vers -productVersion", "r");
+        if (!f) {
+            set_table_string(L, "os", "name", "unknown");
+            return;
+        }
+
+        char version[64];
+        if (fgets(version, sizeof(version), f)) {
+            version[strcspn(version, "\n")] = 0;
+
+            snprintf(buffer, sizeof(buffer), "macOS %s", version);
+
+            set_table_string(L, "os", "name", buffer);
+
+            pclose(f);
+            return;
+        }
+
+        pclose(f);
+
+        set_table_string(L, "os", "name", "unknown");
+        return;
+    }
+#endif
+
     FILE *f = fopen("/etc/os-release", "r");
 
     if (!f) {
