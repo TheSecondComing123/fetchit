@@ -1,19 +1,22 @@
 # fetchit
 
-![fetchit screenshot](assets/fetchit-screenshot)
+![fetchit screenshot](./assets/fetchit-screenshot)
 
-a minimal system info fetcher written in C and configurable in lua
+A minimal system info fetcher written in C and configurable in lua
 
-## build it
+## build
+
 ```bash
-git clone https://codeberg.org/nzuum/fetchit
-cd fetchit
+git clone https://codeberg.org/nzuum/fetchit && cd fetchit
 sudo make install
 make install-config
 ```
 
 ## configure it
-fetchit will copy the `init.lua` and `logos/logo.txt` into your `~/.config/fetchit` folder on install
+
+fetchit will copy the `init.lua` and `logos/logo.txt` into your
+`~/.config/fetchit` folder on install
+
 ```lua
 column_padding = 2
 
@@ -37,34 +40,50 @@ function fetch()
 }
 end
 ```
-the default config only uses a few of the modules that fetchit exposes to the lua state. for a full list, look below
 
-## learn it
+the default config only uses a few of the modules that fetchit exposes to the
+lua state. for a full list, look below
+
+## learn
+
 ### host
+
 ```lua
 host.name
 ```
+
 ### user
+
 ```lua
 user.name
 ```
+
 ### os
+
 ```lua
-os.name 
+os.name
 ```
+
 ### kernel
+
 ```lua
-kernel.release 
+kernel.release
 ```
+
 ### cpu
+
 ```lua
-cpu.name 
+cpu.name
 ```
+
 ### gpu
+
 ```lua
-gpu.name 
+gpu.name
 ```
+
 ### memory
+
 ```lua
 -- it is recommended to format x_gb. i.e: string.format(%.1fgb, memory.toal_gb)
 memory.total_gb
@@ -72,38 +91,54 @@ memory.used_gb
 memory.available_gb
 memory.percent
 ```
+
 ### disk
+
 ```lua
 -- it is recommended to format x_gb. i.e: string.format(%.1fgb, disk.total_gb)
 disk.total_gb
 disk.used_gb
 ```
+
 ### vendor
+
 ```lua
 vendor.name
 vendor.model
 ```
+
 ### uptime
+
 ```lua
 uptime.pretty -- 12h 6m
 uptime.seconds -- 43560
 ```
+
 ### shell
+
 ```lua
 shell.name
 ```
+
 ### terminal
+
 ```lua
 terminal.name
 ```
+
 ### art
-art source is to be specified in the config file. the path is relative to the config's location
+
+art source is to be specified in the config file. the path is relative to the
+config's location
+
 ```lua
 art = {
     source = "path/to/file"
 }
 ```
+
 ### color
+
 ```lua
 color.black()
 color.red()
@@ -124,6 +159,3 @@ color.bright_white()
 color.bold()
 color.reset()
 ```
-
-
-
